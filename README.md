@@ -91,13 +91,13 @@ Setiap push ke `main` menjalankan test, lalu membangun paket rilis (vendor tanpa
 | `SSH_PRIVATE_KEY` | private key khusus deploy (public key-nya di `~/.ssh/authorized_keys` user server) |
 | `SSH_HOST` | IP server |
 | `SSH_PORT` | port SSH (default 22) |
-| `SSH_USER` | user server pemilik `/var/www/sim-perumahan` |
-| `DEPLOY_PATH` | opsional, default `/var/www/sim-perumahan` |
+| `SSH_USER` | user server pemilik `DEPLOY_PATH` |
+| `DEPLOY_PATH` | folder rilis di server (repo ini: `/home/shabian1/sim-perumahan`) |
 | `SSH_KNOWN_HOSTS` | opsional, keluaran `ssh-keyscan -p 22 <ip>` (tanpa ini dipindai saat deploy) |
 
 **Persiapan server sekali saja** (PHP 8.2+ dengan ekstensi mbstring, intl, gd, zip, bcmath, pdo_mysql; MySQL/MariaDB; nginx; supervisor):
 
 1. Arahkan DNS `A` subdomain ke IP server.
-2. Buat database & user MySQL, lalu `mkdir -p /var/www/sim-perumahan/shared` dan salin `deploy/env.production.example` ke `shared/.env`, isi bagian «», buat `APP_KEY` (`php -r "echo 'base64:'.base64_encode(random_bytes(32));"`).
-3. Pasang `deploy/nginx.conf.example`, jalankan certbot, pasang `deploy/supervisor.conf.example` dan baris cron penjadwal di dalamnya.
+2. Buat database & user MySQL, lalu `mkdir -p ~/sim-perumahan/shared` dan salin `deploy/env.production.example` ke `shared/.env`, isi bagian «», buat `APP_KEY` (`php -r "echo 'base64:'.base64_encode(random_bytes(32));"`).
+3. Domain lewat Cloudflare (Proxied): SSL mode **Full (strict)** + Cloudflare Origin Certificate di server. Pasang `deploy/nginx.conf.example` (sudah membaca IP asli dari `CF-Connecting-IP`), pasang `deploy/supervisor.conf.example` dan baris cron penjadwal di dalamnya.
 4. Push ke `main` (atau jalankan workflow manual). Deploy pertama dengan `SIM_DEMO=true` otomatis mengisi data demo.

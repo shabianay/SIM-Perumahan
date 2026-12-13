@@ -1,22 +1,22 @@
 ; /etc/supervisor/conf.d/sim-perumahan.conf  (lalu: supervisorctl reread && supervisorctl update)
-; Ganti "deploy" dengan user SSH yang dipakai GitHub Actions.
+; User = SSH_USER GitHub Actions (shabian1).
 
 [program:sim-perumahan-queue]
-command=php /var/www/sim-perumahan/current/artisan queue:work --sleep=3 --tries=3 --max-time=3600
-user=deploy
+command=php /home/shabian1/sim-perumahan/current/artisan queue:work --sleep=3 --tries=3 --max-time=3600
+user=shabian1
 autostart=true
 autorestart=true
 stopwaitsecs=3600
 redirect_stderr=true
-stdout_logfile=/var/www/sim-perumahan/shared/storage/logs/queue.log
+stdout_logfile=/home/shabian1/sim-perumahan/shared/storage/logs/queue.log
 
 [program:sim-perumahan-reverb]
-command=php /var/www/sim-perumahan/current/artisan reverb:start --host=127.0.0.1 --port=8080
-user=deploy
+command=php /home/shabian1/sim-perumahan/current/artisan reverb:start --host=127.0.0.1 --port=8080
+user=shabian1
 autostart=true
 autorestart=true
 redirect_stderr=true
-stdout_logfile=/var/www/sim-perumahan/shared/storage/logs/reverb.log
+stdout_logfile=/home/shabian1/sim-perumahan/shared/storage/logs/reverb.log
 
-; Penjadwal (tagihan bulanan, pengingat, kedaluwarsa kode bayar, backup harian) — pasang di crontab user deploy:
-; * * * * * cd /var/www/sim-perumahan/current && php artisan schedule:run >> /dev/null 2>&1
+; Penjadwal (tagihan bulanan, pengingat, kedaluwarsa kode bayar, backup harian) — pasang di crontab user shabian1:
+; * * * * * cd /home/shabian1/sim-perumahan/current && php artisan schedule:run >> /dev/null 2>&1
