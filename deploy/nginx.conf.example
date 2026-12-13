@@ -1,0 +1,44 @@
+# /etc/nginx/sites-available/sim-perumahan  (lalu: ln -s ke sites-enabled, nginx -t, reload)
+# HTTPS: sudo certbot --nginx -d sim-perumahan.thesolutionid.my.id
+server {
+    listen 80;
+    server_name sim-perumahan.thesolutionid.my.id;
+
+    root /var/www/sim-perumahan/current/public;
+    index index.php;
+    charset utf-8;
+    client_max_body_size 12M;   # unggahan foto/bukti/Excel ≤ 5 MB
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    # WebSocket Reverb (site plan realtime) lewat domain yang sama, port 443 setelah certbot
+    location /app {
+        proxy_http_version 1.1;
+        proxy_set_header Host $http_host;
+        proxy_set_header Scheme $scheme;
+        proxy_set_header SERVER_PORT $server_port;
+        proxy_set_header REMOTE_ADDR $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "Upgrade";
+        proxy_pass http://127.0.0.1:8080;
+    }
+
+    location = /favicon.ico { access_log off; log_not_found off; }
+    location = /robots.txt  { access_log off; log_not_found off; }
+
+    location ~ \.php$ {
+        # $realpath_root: rilis baru (symlink current) langsung terbaca tanpa reload PHP-FPM
+        fastcgi_pass unix:/run/php/php8.2-fpm.sock;
+        fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
+        fastcgi_param DOCUMENT_ROOT $realpath_root;
+        include fastcgi_params;
+        fastcgi_hide_header X-Powered-By;
+    }
+
+    location ~ /\.(?!well-known).* {
+        deny all;
+    }
+}

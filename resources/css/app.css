@@ -1,0 +1,257 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source "../**/*.blade.php";
+@source "../**/*.js";
+@source "../../app/**/*.php";
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+    /* kertas & tinta */
+    --color-paper: #f5f2ea;
+    --color-paper-2: #ebe6da;
+    --color-ink: #1d2420;
+    --color-ink-soft: #4d5751;
+    --color-line: #ddd7c9;
+
+    /* hijau hutan — warna utama */
+    --color-forest-50: #eef4f0;
+    --color-forest-100: #d7e6dc;
+    --color-forest-200: #b0ccb9;
+    --color-forest-300: #7fa98e;
+    --color-forest-500: #3d7a5c;
+    --color-forest-600: #2b6a50;
+    --color-forest-700: #1f4d3a;
+    --color-forest-800: #173a2c;
+    --color-forest-900: #10281f;
+
+    /* terakota — aksen ajakan */
+    --color-clay-50: #fbefe8;
+    --color-clay-100: #f4d6c6;
+    --color-clay-500: #c8643b;
+    --color-clay-600: #ad5230;
+    --color-clay-700: #8c4126;
+
+    /* status kavling */
+    --color-avail: #2e8b57;
+    --color-avail-soft: #dcefe3;
+    --color-booked: #d39a14;
+    --color-booked-soft: #f8ecc9;
+    --color-sold: #98a19b;
+    --color-sold-soft: #e7e9e6;
+}
+
+@layer base {
+    html {
+        -webkit-tap-highlight-color: transparent;
+    }
+    body {
+        @apply bg-paper text-ink antialiased;
+        font-feature-settings: 'tnum' 0;
+    }
+    .tabular {
+        font-variant-numeric: tabular-nums;
+    }
+    ::selection {
+        background: var(--color-forest-200);
+        color: var(--color-forest-900);
+    }
+    html {
+        scrollbar-color: var(--color-line) transparent;
+        accent-color: var(--color-forest-700);
+    }
+    a {
+        text-underline-offset: 0.2em;
+    }
+    /* item grid boleh menyusut: tabel lebar tidak lagi mendorong halaman melebar di ponsel */
+    .grid > * {
+        min-width: 0;
+    }
+    [x-cloak] {
+        display: none !important;
+    }
+    :focus-visible {
+        outline: 2px solid var(--color-clay-500);
+        outline-offset: 2px;
+    }
+}
+
+@layer components {
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+    }
+    .btn-primary {
+        @apply bg-forest-700 text-white hover:bg-forest-800;
+    }
+    .btn-accent {
+        @apply bg-clay-500 text-white hover:bg-clay-600;
+    }
+    .btn-secondary {
+        @apply border border-line bg-white text-ink hover:border-forest-300 hover:bg-forest-50;
+    }
+    .btn-ghost {
+        @apply text-ink-soft hover:bg-paper-2 hover:text-ink;
+    }
+    .btn-danger {
+        @apply border border-red-200 bg-white text-red-700 hover:bg-red-50;
+    }
+    .btn-sm {
+        @apply rounded-lg px-3 py-1.5 text-xs;
+    }
+    .btn-lg {
+        @apply px-4 py-3.5 text-base sm:px-6;
+    }
+
+    /* wadah halaman: penuh di ponsel, melebar sampai 1440px di desktop */
+    .shell {
+        @apply mx-auto w-full max-w-[90rem] px-4 sm:px-6 lg:px-10;
+    }
+    /* kumpulan aksi: di ponsel tombol & form melebar rata, mulai sm kembali ringkas */
+    .actions {
+        @apply flex w-full flex-wrap items-center gap-2 sm:w-auto;
+    }
+    .actions > :where(.btn, form) {
+        @apply min-w-[calc(50%-0.25rem)] flex-1 sm:min-w-0 sm:flex-none;
+    }
+    .actions > form {
+        @apply flex flex-wrap items-center gap-2;
+    }
+    .actions > form > .input {
+        @apply min-w-[9rem] flex-1 sm:min-w-0 sm:flex-none;
+    }
+    .actions > form > .btn {
+        @apply basis-full sm:basis-auto;
+    }
+
+    /* baris filter: dua kolom rata di ponsel, satu baris ringkas mulai sm */
+    .filters {
+        @apply flex flex-wrap gap-2 sm:items-center;
+    }
+    .filters > * {
+        @apply min-w-0 flex-1 basis-[calc(50%-0.25rem)] sm:flex-none sm:basis-auto;
+    }
+    .filters > :is(input[type='search'], :has(input[type='search'])) {
+        @apply basis-full sm:max-w-sm sm:flex-1 sm:basis-auto;
+    }
+    .actions > form {
+        @apply basis-full sm:basis-auto;
+    }
+
+    /* deret chip filter: geser horizontal di ponsel, membungkus mulai sm */
+    .chip-row {
+        @apply -mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0;
+    }
+    .chip-row > * {
+        @apply shrink-0;
+    }
+
+    /* deretan angka ringkas: satu bidang dengan garis pemisah, bukan kartu berjajar */
+    .stat-grid {
+        @apply grid gap-px overflow-hidden rounded-2xl border border-line bg-line;
+    }
+
+    /* daftar: satu bidang bergaris, bukan kartu yang ditumpuk */
+    .list-card {
+        @apply divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white;
+    }
+    .list-row {
+        @apply block p-4 transition-colors hover:bg-forest-50/60 sm:px-5;
+    }
+
+    .card {
+        @apply rounded-2xl border border-line bg-white;
+    }
+    .card-pad {
+        @apply p-5 sm:p-6;
+    }
+
+    .label {
+        @apply mb-1.5 block text-sm font-medium text-ink;
+    }
+    .input {
+        @apply block w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-soft/60 focus:border-forest-500 focus:ring-2 focus:ring-forest-100 focus:outline-none;
+    }
+    .input-error {
+        @apply border-red-400 focus:border-red-500 focus:ring-red-100;
+    }
+    .hint {
+        @apply mt-1 text-xs text-ink-soft;
+    }
+    .error {
+        @apply mt-1 text-xs font-medium text-red-700;
+    }
+
+    .table-wrap {
+        @apply overflow-x-auto rounded-2xl border border-line bg-white;
+    }
+    .table {
+        @apply w-full text-left text-sm;
+    }
+    .table th {
+        @apply border-b border-line bg-paper/60 px-4 py-3 text-xs font-semibold tracking-wide text-ink-soft uppercase;
+    }
+    .table td {
+        @apply border-b border-line/70 px-4 py-3 align-middle;
+    }
+    .table td:first-child {
+        @apply whitespace-nowrap;
+    }
+    .table tbody tr:last-child td {
+        @apply border-b-0;
+    }
+    .table tbody tr:hover td {
+        @apply bg-forest-50/40;
+    }
+
+    .chip {
+        @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap;
+    }
+    .section-title {
+        @apply text-lg font-bold tracking-tight text-ink;
+    }
+}
+
+/* Site plan */
+.lot {
+    cursor: pointer;
+    transition: fill 0.35s ease, stroke 0.2s ease, transform 0.2s ease;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+.lot:hover,
+.lot:focus-visible {
+    stroke: var(--color-ink);
+    stroke-width: 2.5;
+    outline: none;
+}
+.lot.is-selected {
+    stroke: var(--color-clay-500);
+    stroke-width: 3.5;
+}
+.lot.just-changed {
+    animation: lot-pulse 1.4s ease-out 2;
+}
+@keyframes lot-pulse {
+    0% {
+        stroke: var(--color-clay-500);
+        stroke-width: 6;
+    }
+    100% {
+        stroke-width: 1;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .lot,
+    .lot.just-changed {
+        animation: none;
+        transition: none;
+    }
+}
+
+/* Leaflet: hindari tabrakan dengan header lengket */
+.leaflet-container {
+    z-index: 0;
+    font-family: inherit;
+}

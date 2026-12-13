@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "public/offline.html"
+        ],
+        "createdAt": "2026-12-13T12:34:03.547Z",
+        "reason": "Claude decision: offline page reuses the app's design-system paper token (--color-paper #f5f2ea in resources/css/app.css) so the PWA fallback matches the app shell"
+      }
+    ]
+  }
+}

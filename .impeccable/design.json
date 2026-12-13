@@ -1,0 +1,361 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T13:16:25.505251+00:00",
+  "title": "Design System: SIM Perumahan",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Kertas",
+        "canonical": "#f5f2ea",
+        "tonalRamp": [
+          "#2a2721",
+          "#4a463d",
+          "#6f6a5e",
+          "#968f80",
+          "#bdb5a4",
+          "#ddd7c9",
+          "#ebe6da",
+          "#f5f2ea"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#1d2420",
+        "tonalRamp": [
+          "#1d2420",
+          "#333c37",
+          "#4d5751",
+          "#68736c",
+          "#86908a",
+          "#a7afaa",
+          "#cbd1cd",
+          "#eef1ef"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Garis",
+        "canonical": "#ddd7c9",
+        "tonalRamp": [
+          "#2a2721",
+          "#4a463d",
+          "#6f6a5e",
+          "#968f80",
+          "#bdb5a4",
+          "#ddd7c9",
+          "#ebe6da",
+          "#f5f2ea"
+        ]
+      },
+      "forest": {
+        "role": "primary",
+        "displayName": "Hijau Hutan",
+        "canonical": "#1f4d3a",
+        "tonalRamp": [
+          "#10281f",
+          "#173a2c",
+          "#1f4d3a",
+          "#2b6a50",
+          "#3d7a5c",
+          "#7fa98e",
+          "#b0ccb9",
+          "#eef4f0"
+        ]
+      },
+      "clay": {
+        "role": "secondary",
+        "displayName": "Terakota",
+        "canonical": "#c8643b",
+        "tonalRamp": [
+          "#4a1f10",
+          "#6b2e18",
+          "#8c4126",
+          "#ad5230",
+          "#c8643b",
+          "#dd9472",
+          "#f4d6c6",
+          "#fbefe8"
+        ]
+      },
+      "lot-available": {
+        "role": "status",
+        "displayName": "Tersedia",
+        "canonical": "#2e8b57",
+        "tonalRamp": [
+          "#0f2e1d",
+          "#17472c",
+          "#1f603b",
+          "#2e8b57",
+          "#4fa775",
+          "#86c59f",
+          "#b9dcc6",
+          "#dcefe3"
+        ]
+      },
+      "lot-booked": {
+        "role": "status",
+        "displayName": "Dipesan",
+        "canonical": "#d39a14",
+        "tonalRamp": [
+          "#3a2a05",
+          "#5c4208",
+          "#8a6208",
+          "#b0800f",
+          "#d39a14",
+          "#e5bb55",
+          "#f1d899",
+          "#f8ecc9"
+        ]
+      },
+      "lot-sold": {
+        "role": "status",
+        "displayName": "Terjual",
+        "canonical": "#98a19b",
+        "tonalRamp": [
+          "#262927",
+          "#3c413e",
+          "#555c58",
+          "#6f7772",
+          "#98a19b",
+          "#b5bcb7",
+          "#d1d6d2",
+          "#e7e9e6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hanya judul hero portal; 2.25rem di ponsel naik ke 3.75rem."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Satu h1 per halaman."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Judul seksi dan nama kartu."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraf dan isi tabel; teks pembuka portal 1–1.125rem."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Label stat, metadata, chip, tombol kecil."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Angka uang dan jumlah, selalu tabular."
+      }
+    },
+    "shadows": [
+      {
+        "name": "bingkai-denah",
+        "value": "0 24px 48px -24px rgb(16 40 31 / 0.25)",
+        "purpose": "Pratinjau denah di hero beranda."
+      },
+      {
+        "name": "panel-bawah",
+        "value": "0 -8px 32px -8px rgb(16 40 31 / 0.3)",
+        "purpose": "Panel detail kavling yang naik dari bawah di ponsel."
+      },
+      {
+        "name": "menu-tarik",
+        "value": "0 10px 15px -3px rgb(29 36 32 / 0.05), 0 4px 6px -4px rgb(29 36 32 / 0.05)",
+        "purpose": "Dropdown akun di topbar."
+      }
+    ],
+    "motion": [
+      {
+        "name": "warna-transisi",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Hover tombol, baris daftar, dan tautan."
+      },
+      {
+        "name": "kavling-isi",
+        "value": "fill 350ms ease",
+        "purpose": "Perubahan warna status kavling di denah."
+      },
+      {
+        "name": "kavling-denyut",
+        "value": "lot-pulse 1.4s ease-out 2",
+        "purpose": "Sorotan kavling yang baru berubah secara realtime; mati saat prefers-reduced-motion."
+      },
+      {
+        "name": "panel-masuk",
+        "value": "200ms ease-out, translateY(24px) → 0",
+        "purpose": "Panel detail kavling dan laci menu ponsel."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "2xl",
+        "value": "1536px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Aksi utama halaman: bayar, simpan, buka site plan.",
+      "html": "<button class=\"ds-btn ds-btn-primary\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>Bayar Rp125.000</button>",
+      "css": ".ds-btn{font-family:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:10px 16px;font-size:14px;line-height:20px;font-weight:600;white-space:nowrap;border:1px solid transparent;cursor:pointer;transition:background-color 150ms cubic-bezier(.4,0,.2,1),border-color 150ms cubic-bezier(.4,0,.2,1)}.ds-btn:focus-visible{outline:2px solid #c8643b;outline-offset:2px}.ds-btn:disabled{opacity:.5;cursor:not-allowed}.ds-btn-primary{background:#1f4d3a;color:#fff}.ds-btn-primary:hover{background:#173a2c}.ds-btn-primary:active{background:#10281f}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Aksi pendamping di samping tombol utama.",
+      "html": "<button class=\"ds-btn ds-btn-secondary\">Unit tersedia</button>",
+      "css": ".ds-btn{font-family:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:10px 16px;font-size:14px;line-height:20px;font-weight:600;white-space:nowrap;cursor:pointer;transition:background-color 150ms,border-color 150ms}.ds-btn:focus-visible{outline:2px solid #c8643b;outline-offset:2px}.ds-btn-secondary{background:#fff;color:#1d2420;border:1px solid #ddd7c9}.ds-btn-secondary:hover{border-color:#7fa98e;background:#eef4f0}.ds-btn-secondary:active{background:#d7e6dc}"
+    },
+    {
+      "name": "Accent Button",
+      "kind": "button",
+      "refersTo": "button-accent",
+      "description": "Ajakan jarang yang perlu menonjol dari hijau.",
+      "html": "<button class=\"ds-btn ds-btn-accent\">Tanya unit ini</button>",
+      "css": ".ds-btn{font-family:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:10px 16px;font-size:14px;line-height:20px;font-weight:600;white-space:nowrap;border:0;cursor:pointer;transition:background-color 150ms}.ds-btn:focus-visible{outline:2px solid #1f4d3a;outline-offset:2px}.ds-btn-accent{background:#c8643b;color:#fff}.ds-btn-accent:hover{background:#ad5230}.ds-btn-accent:active{background:#8c4126}"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Field form dengan label di atas dan pesan galat di bawah.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-label\">Nomor HP</span><input class=\"ds-input\" placeholder=\"0812 3456 7890\" inputmode=\"tel\"></label>",
+      "css": ".ds-field{font-family:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif;display:block;max-width:320px}.ds-label{display:block;margin-bottom:6px;font-size:14px;font-weight:500;color:#1d2420}.ds-input{font-family:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif;display:block;width:100%;box-sizing:border-box;border-radius:12px;border:1px solid #ddd7c9;background:#fff;padding:10px 14px;font-size:14px;color:#1d2420;outline:none;transition:border-color 150ms,box-shadow 150ms}.ds-input::placeholder{color:rgb(77 87 81/.6)}.ds-input:hover{border-color:#b0ccb9}.ds-input:focus-visible,.ds-input:focus{border-color:#3d7a5c;box-shadow:0 0 0 2px #d7e6dc}"
+    },
+    {
+      "name": "Status Chips",
+      "kind": "chip",
+      "refersTo": "chip-available",
+      "description": "Status kavling dengan titik warna; satu-satunya bahasa warna status.",
+      "html": "<div class=\"ds-chips\"><span class=\"ds-chip ds-av\"><i></i>Tersedia</span><span class=\"ds-chip ds-bk\"><i></i>Dipesan</span><span class=\"ds-chip ds-sd\"><i></i>Terjual</span></div>",
+      "css": ".ds-chips{display:flex;gap:8px}.ds-chip{font-family:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;gap:6px;border-radius:9999px;padding:2px 10px;font-size:12px;line-height:16px;font-weight:600;white-space:nowrap}.ds-chip i{width:6px;height:6px;border-radius:9999px;display:block}.ds-av{background:#dcefe3;color:#2e8b57}.ds-av i{background:#2e8b57}.ds-bk{background:#f8ecc9;color:#8a6208}.ds-bk i{background:#d39a14}.ds-sd{background:#e7e9e6;color:#4d5751}.ds-sd i{background:#98a19b}"
+    },
+    {
+      "name": "Stat Strip",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Deret angka ringkas dalam satu permukaan dengan celah garis 1px.",
+      "html": "<div class=\"ds-stats\"><div><p class=\"ds-k\">Tunggakan</p><p class=\"ds-v ds-red\">Rp2.875.000</p><p class=\"ds-h\">24 tagihan dari 22 rumah</p></div><div><p class=\"ds-k\">IPL terbayar</p><p class=\"ds-v\">45 / 60</p><p class=\"ds-h\">Rp5.475.000</p></div></div>",
+      "css": ".ds-stats{font-family:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;overflow:hidden;border-radius:16px;border:1px solid #ddd7c9;background:#ddd7c9;max-width:520px}.ds-stats>div{background:#fff;padding:20px}.ds-stats p{margin:0}.ds-k{font-size:14px;font-weight:500;color:#4d5751}.ds-v{margin-top:6px!important;font-size:24px;line-height:1.2;font-weight:800;letter-spacing:-.025em;color:#1d2420;font-variant-numeric:tabular-nums}.ds-red{color:#c10007}.ds-h{margin-top:4px!important;font-size:12px;color:#4d5751}"
+    },
+    {
+      "name": "List Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Daftar item dalam satu permukaan bergaris pemisah.",
+      "html": "<div class=\"ds-list\"><a class=\"ds-row\" href=\"#\"><span><b>IPL Desember 2026</b><small>Jatuh tempo 10 Desember 2026</small></span><strong>Rp125.000</strong></a><a class=\"ds-row\" href=\"#\"><span><b>IPL November 2026</b><small>Jatuh tempo 10 November 2026</small></span><strong>Rp125.000</strong></a></div>",
+      "css": ".ds-list{font-family:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif;max-width:520px;overflow:hidden;border-radius:16px;border:1px solid #ddd7c9;background:#fff}.ds-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;color:#1d2420;text-decoration:none;transition:background-color 150ms}.ds-row+.ds-row{border-top:1px solid #ddd7c9}.ds-row:hover{background:rgb(238 244 240/.6)}.ds-row:focus-visible{outline:2px solid #c8643b;outline-offset:-2px}.ds-row b{display:block;font-size:14px}.ds-row small{display:block;margin-top:2px;font-size:13px;color:#4d5751}.ds-row strong{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Unit Card",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Kartu unit ringkas tanpa gambar: kode, status, harga, luas, progres.",
+      "html": "<a class=\"ds-unit\" href=\"#\"><div class=\"ds-top\"><div><p class=\"ds-code\">C-18</p><p class=\"ds-sub\">Tipe 30/60 · Blok C</p></div><span class=\"ds-chip\"><i></i>Tersedia</span></div><p class=\"ds-price\">Rp160.000.000</p><p class=\"ds-spec\">Tanah 60 m² · Bangunan 30 m² · 2 KT</p><div class=\"ds-prog\"><span>Indent</span><span>70% dibangun</span></div><div class=\"ds-bar\"><div style=\"width:70%\"></div></div></a>",
+      "css": ".ds-unit{font-family:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif;display:block;max-width:320px;border-radius:16px;border:1px solid #ddd7c9;background:#fff;padding:20px;color:#1d2420;text-decoration:none;transition:border-color 150ms}.ds-unit:hover{border-color:#7fa98e}.ds-unit:focus-visible{outline:2px solid #c8643b;outline-offset:2px}.ds-unit p{margin:0}.ds-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.ds-code{font-size:20px;line-height:1.25;font-weight:800;letter-spacing:-.025em;color:#173a2c}.ds-sub{margin-top:2px!important;font-size:14px;color:#4d5751}.ds-chip{display:inline-flex;align-items:center;gap:6px;border-radius:9999px;padding:2px 10px;font-size:12px;font-weight:600;background:#dcefe3;color:#2e8b57}.ds-chip i{width:6px;height:6px;border-radius:9999px;background:#2e8b57}.ds-price{margin-top:16px!important;font-size:18px;font-weight:800;letter-spacing:-.025em;font-variant-numeric:tabular-nums}.ds-spec{margin-top:2px!important;font-size:12px;color:#4d5751}.ds-prog{display:flex;justify-content:space-between;margin-top:16px;font-size:12px;color:#4d5751}.ds-prog span:first-child{font-weight:600;color:#ad5230}.ds-bar{margin-top:6px;height:6px;border-radius:9999px;background:#ebe6da;overflow:hidden}.ds-bar div{height:100%;border-radius:9999px;background:#c8643b}"
+    },
+    {
+      "name": "Bottom Navigation",
+      "kind": "nav",
+      "refersTo": "button-primary",
+      "description": "Bilah navigasi bawah ponsel: empat menu utama + Lainnya.",
+      "html": "<nav class=\"ds-nav\"><a class=\"on\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 11.5 12 4l9 7.5M5 10v10h14V10\"/></svg>Beranda</a><a href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6\"/></svg>Tagihan</a><a href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v11H8l-4 4z\"/></svg>Pengaduan</a><a href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"><path d=\"M4 7h16M4 12h16M4 17h16\"/></svg>Lainnya</a></nav>",
+      "css": ".ds-nav{font-family:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif;display:grid;grid-template-columns:repeat(4,1fr);max-width:390px;border-top:1px solid #ddd7c9;background:rgb(255 255 255/.95)}.ds-nav a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0;font-size:11px;font-weight:600;color:#4d5751;text-decoration:none}.ds-nav a.on{color:#1f4d3a}.ds-nav a:hover{color:#1d2420}.ds-nav a:focus-visible{outline:2px solid #c8643b;outline-offset:-2px}.ds-nav svg{width:22px;height:22px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Papan Denah Kantor Pemasaran",
+    "overview": "Desain ini meniru papan denah di kantor pemasaran perumahan: kertas krem, garis yang tegas, dan kavling berwarna yang bisa dibaca dari kejauhan. Denah kavling adalah produknya. Di portal publik, denah tampil paling depan. Di aplikasi, angka-angka (tagihan, kas, tiket) diperlakukan dengan kejujuran yang sama: tercatat, terukur, dan tanpa hiasan yang tidak berasal dari data.\n\nTiga warna mengikat seluruh produk: **kertas** sebagai bidang kerja, **hijau hutan** sebagai warna utama dan aksi, dan **terakota** sebagai penanda (fokus, sorotan, progres yang belum selesai). Status kavling punya bahasa warnanya sendiri yang tidak boleh bergeser: hijau tersedia, kuning dipesan, abu terjual.\n\nPortal publik (Persuade) boleh lebih lapang dan berani: judul besar dan denah sebagai panggung. Portal warga dan panel admin (Operate) memakai elemen yang sama dengan lebih padat dan tenang. Merek muncul di detail yang presisi, bukan di dekorasi.",
+    "keyCharacteristics": [
+      "Denah dan data sebagai materi visual utama; tidak ada foto stok atau ilustrasi pengganti.",
+      "Bidang putih bergaris tipis di atas kertas krem; bayangan hanya untuk benda yang mengambang.",
+      "Satu keluarga huruf (Plus Jakarta Sans) dengan bobot tebal untuk judul dan angka.",
+      "Mobile first: tombol dan filter rata penuh di ponsel, lalu ringkas mulai 640px.",
+      "Angka selalu tabular, Rupiah ditulis lengkap (`Rp160.000.000`) atau ringkas (`Rp160 juta`)."
+    ],
+    "rules": [
+      {
+        "name": "The Three-Status Rule",
+        "body": "Hijau berarti tersedia, kuning berarti dipesan, abu berarti terjual, di setiap layar. Warna ini tidak dipakai untuk makna lain, dan status tidak pernah ditampilkan dengan warna lain.",
+        "section": "colors"
+      },
+      {
+        "name": "The Clay Is a Pointer Rule",
+        "body": "Terakota menandai sesuatu (fokus, pilihan, progres, harga): satu titik perhatian per area. Terakota tidak pernah jadi latar bidang besar, kecuali kartu tagihan lewat jatuh tempo.",
+        "section": "colors"
+      },
+      {
+        "name": "The Merah Hanya untuk Uang Bermasalah Rule",
+        "body": "Merah (`red-700`, oklch(50.5% 0.213 27.518)) khusus untuk tunggakan, galat, dan aksi hapus.",
+        "section": "colors"
+      },
+      {
+        "name": "The Heading Speaks Alone Rule",
+        "body": "Tidak ada label kecil berhuruf kapital (kicker) di atas judul. Judul membawa bobotnya sendiri; tagline perumahan tinggal di footer.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Money Rule",
+        "body": "Setiap Rupiah, persentase, dan hitungan memakai `.tabular` agar kolom angka rata.",
+        "section": "typography"
+      },
+      {
+        "name": "The Full-Width Phone Rule",
+        "body": "Di bawah 640px, tombol aksi dan filter membentang rata penuh (`.actions`, `.filters`), sedangkan deret chip bergeser horizontal (`.chip-row`). Tidak ada tombol yang lebarnya acak.",
+        "section": "layout"
+      },
+      {
+        "name": "The Data Is the Hero Rule",
+        "body": "Bagian pembuka portal adalah denah kavling asli beserta legendanya, bukan foto, render, atau deretan angka dekoratif.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Until It Floats Rule",
+        "body": "Kartu, tabel, dan daftar tidak pernah diberi bayangan. Bayangan hanya untuk elemen yang menutupi konten lain (panel bawah, dropdown, pratinjau denah), selalu dengan offset vertikal dan blur lembut, tidak pernah halo tanpa offset.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** tampilkan status kavling hanya dengan hijau #2e8b57, kuning #d39a14, dan abu #98a19b, beserta latar lembutnya.",
+      "**Do** gunakan `.shell` untuk wadah portal dan biarkan panel aplikasi mengisi lebar di samping sidebar.",
+      "**Do** buat tombol dan filter rata penuh di bawah 640px dengan `.actions` / `.filters`, dan geser deret chip dengan `.chip-row`.",
+      "**Do** kelompokkan item sejenis dalam satu `.list-card` dan angka ringkasan dalam satu `.stat-grid`.",
+      "**Do** pakai Terakota #c8643b untuk fokus, pilihan, dan progres; pakai Hijau Hutan #1f4d3a untuk aksi utama.",
+      "**Do** tulis setiap angka uang dan hitungan dengan `.tabular`, dan Rupiah dalam format Indonesia.",
+      "**Do** beri bayangan hanya pada elemen yang mengambang, dengan offset vertikal dan blur lembut."
+    ],
+    "donts": [
+      "**Don't** menaruh label kecil berhuruf kapital (kicker) di atas judul.",
+      "**Don't** mengisi kartu dengan ilustrasi rumah, foto stok, atau render yang bukan unit asli.",
+      "**Don't** menyusun deretan kartu identik ikon + judul + teks sebagai struktur halaman, atau menumpuk satu kartu per item daftar.",
+      "**Don't** menampilkan angka besar dekoratif yang tidak berasal dari data pengelola.",
+      "**Don't** memberi bayangan pada kartu, tabel, atau daftar yang diam di tempat.",
+      "**Don't** memakai warna status untuk makna lain, atau merah untuk apa pun selain tunggakan, galat, dan hapus.",
+      "**Don't** memusatkan form sempit di tengah area aplikasi yang lebar; ratakan kiri sejajar judul halaman."
+    ]
+  }
+}
