@@ -95,9 +95,15 @@ Setiap push ke `main` menjalankan test, lalu membangun paket rilis (vendor tanpa
 | `DEPLOY_PATH` | folder rilis di server (repo ini: `/home/shabian1/sim-perumahan`) |
 | `SSH_KNOWN_HOSTS` | opsional, keluaran `ssh-keyscan -p 22 <ip>` (tanpa ini dipindai saat deploy) |
 
-**Persiapan server sekali saja** (PHP 8.2+ dengan ekstensi mbstring, intl, gd, zip, bcmath, pdo_mysql; MySQL/MariaDB; nginx; supervisor):
+**Server saat ini: shared hosting DirectAdmin** (Apache, PHP 8.2/8.4, tanpa root), domain lewat Cloudflare (Proxied, SSL *Full (strict)*). Persiapan sekali saja:
 
-1. Arahkan DNS `A` subdomain ke IP server.
-2. Buat database & user MySQL, lalu `mkdir -p ~/sim-perumahan/shared` dan salin `deploy/env.production.example` ke `shared/.env`, isi bagian «», buat `APP_KEY` (`php -r "echo 'base64:'.base64_encode(random_bytes(32));"`).
-3. Domain lewat Cloudflare (Proxied): SSL mode **Full (strict)** + Cloudflare Origin Certificate di server. Pasang `deploy/nginx.conf.example` (sudah membaca IP asli dari `CF-Connecting-IP`), pasang `deploy/supervisor.conf.example` dan baris cron penjadwal di dalamnya.
-4. Push ke `main` (atau jalankan workflow manual). Deploy pertama dengan `SIM_DEMO=true` otomatis mengisi data demo.
+1. `~/sim-perumahan/shared/.env` dari `deploy/env.production.example` (+ `APP_KEY` acak) dan `shared/database.sqlite`.
+2. `~/domains/sim-perumahan.thesolutionid.my.id/public_html` → symlink ke `~/sim-perumahan/current/public` (`private_html` → `./public_html`).
+3. Cron (DirectAdmin → Cron Jobs, atau `crontab -e`):
+   ```
+   * * * * * cd /home/shabian1/sim-perumahan/current && php artisan schedule:run >> /dev/null 2>&1 # sim-perumahan-schedule
+   * * * * * cd /home/shabian1/sim-perumahan/current && php artisan queue:work --stop-when-empty --max-time=55 >> /dev/null 2>&1 # sim-perumahan-queue
+   ```
+4. Push ke `main`. Deploy pertama dengan `SIM_DEMO=true` otomatis mengisi data demo.
+
+Reverb tidak berjalan di shared hosting; site plan otomatis memakai polling ber-ETag tiap 3 detik. Di VPS, Reverb bisa diaktifkan lagi (`BROADCAST_CONNECTION=reverb` + `REVERB_*` + proses `php artisan reverb:start` di belakang proxy `/app`).
